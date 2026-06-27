@@ -63,6 +63,7 @@ Returns `Promise<R[]>` — all results flattened into a single array, in the sam
 
 - Results are always returned in the **same order as the input**, even with `concurrency > 1`.
 - If `handler` throws, the error propagates immediately and remaining batches are not processed.
+- `batchSize` and `concurrency` must be at least `1`, otherwise a `RangeError` is thrown.
 
 ## License
 
