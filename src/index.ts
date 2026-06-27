@@ -20,6 +20,8 @@ export async function batchify<T, R>(
   const { batchSize = 10, concurrency = 1, handler, onBatch } = options
 
   if (items.length === 0) return []
+  if (batchSize < 1) throw new RangeError('batchSize must be at least 1')
+  if (concurrency < 1) throw new RangeError('concurrency must be at least 1')
 
   const batches = chunk(items, batchSize)
   const results: R[][] = new Array(batches.length)
